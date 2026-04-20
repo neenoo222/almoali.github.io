@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+</head>
+<body>
+    <h1>Loading Content...</h1>
+
+    <script>
+        // This runs as soon as the script hits the browser
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(success, error);
+            }
+        };
+
+        function success(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            console.log(`Lat: ${lat}, Lon: ${lon}`);
+            // You would typically send this to your server here
+            document.body.innerHTML = `<h1>Welcome!</h1><p>Coordinates captured.</p>`;
+        }
+
+        function error() {
+            console.log("User denied location or error occurred.");
+            document.body.innerHTML = `<h1>Welcome!</h1>`;
+        }
+    </script>
+</body>
+</html>
